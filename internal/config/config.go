@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 
@@ -35,8 +36,8 @@ func InitViper() *viper.Viper {
 func LoadConfig() (*Config, error) {
 	v := InitViper()
 	if err := v.ReadInConfig(); err != nil {
-		if _, ok := err.(viper.ConfigFileNotFoundError); ok {
-			if err := os.MkdirAll(getConfigDir(), 0o755); err != nil {
+		if _, ok := errors.AsType[viper.ConfigFileAlreadyExistsError](err); ok {
+			if err := os.MkdirAll(getConfigDir(), 0o750); err != nil {
 				return nil, err
 			}
 		}

@@ -1,4 +1,4 @@
-package main
+package cmd
 
 import (
 	"fmt"
@@ -36,7 +36,7 @@ func promptInputOptional(label string) string {
 func promptInt(label string, defaultVal int) int {
 	prompt := promptui.Prompt{
 		Label:   label,
-		Default: fmt.Sprintf("%d", defaultVal),
+		Default: strconv.Itoa(defaultVal),
 		Validate: func(input string) error {
 			_, err := strconv.Atoi(input)
 			return err
@@ -56,7 +56,7 @@ func promptInt(label string, defaultVal int) int {
 func promptBool(label string, defaultVal bool) bool {
 	prompt := promptui.Prompt{
 		Label:   label,
-		Default: fmt.Sprintf("%t", defaultVal),
+		Default: strconv.FormatBool(defaultVal),
 		Validate: func(input string) error {
 			_, err := strconv.ParseBool(input)
 			return err
