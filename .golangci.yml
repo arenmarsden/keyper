@@ -156,6 +156,7 @@ linters:
             - github.com/spf13/viper
             - github.com/manifoldco/promptui
             - github.com/arenmarsden/keyper
+            - github.com/minio/minio-go/v7
             # You can add more allowed prefixes here, 
             # or use 'deny' instead to only block specific things.
           deny:
