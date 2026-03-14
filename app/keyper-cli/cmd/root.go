@@ -1,8 +1,8 @@
-package main
+package cmd
 
 import "github.com/spf13/cobra"
 
-func newRootCmd() *cobra.Command {
+func NewRootCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "keyper-cli",
 		Long:  "keyper-cli allows for manual intervention of the keyper deameon, manual backup and encryption",

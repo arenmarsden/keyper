@@ -1,13 +1,16 @@
 package main
 
-import "log"
+import (
+	"log"
+
+	"github.com/arenmarsden/keyper/app/keyper-cli/cmd"
+)
 
 func main() {
-	rootCmd := newRootCmd()
+	rootCmd := cmd.NewRootCmd()
 	rootCmd.AddCommand(
-		newBackupCmd(),
-		newEncryptCmd(),
-		newConfigureCmd(),
+		cmd.NewBackupCmd(),
+		cmd.NewConfigureCmd(),
 	)
 
 	if err := rootCmd.Execute(); err != nil {
